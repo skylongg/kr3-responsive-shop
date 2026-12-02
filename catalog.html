@@ -7,11 +7,12 @@
   <meta name="description" content="Расшифровка совещаний, интервью, лекций, вебинаров, звонков и подкастов, создание субтитров и протоколов. Поиск, фильтры по типу записи, сроку и цене.">
   <meta name="theme-color" content="#0a1a34">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
   <script>
     /* Отметка «JavaScript включён» — до отрисовки, чтобы меню и фильтры не мигали.
-       Предзагрузка шрифта только по http(s): при открытии файла с диска (file://)
+       Предзагрузка шрифтов: браузер качает их сразу, вместе с CSS, а не после него.
+       Только по http(s): при открытии файла с диска (file://)
        браузер блокирует такой запрос и пишет ошибку в консоль. */
     document.documentElement.classList.add('js');
     /* Тёмная тема, если её выбрали раньше */
@@ -19,17 +20,19 @@
       if (localStorage.getItem('stenograf-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch (e) {}
     if (location.protocol !== 'file:') {
-      var fontPreload = document.createElement('link');
-      fontPreload.rel = 'preload';
-      fontPreload.as = 'font';
-      fontPreload.type = 'font/woff2';
-      fontPreload.crossOrigin = 'anonymous';
-      fontPreload.href = 'fonts/golos-text-cyrillic-400-normal.woff2';
-      document.head.appendChild(fontPreload);
+      ['cyrillic-400', 'cyrillic-600', 'cyrillic-700', 'latin-400', 'latin-600', 'latin-700'].forEach(function (name) {
+        var fontPreload = document.createElement('link');
+        fontPreload.rel = 'preload';
+        fontPreload.as = 'font';
+        fontPreload.type = 'font/woff2';
+        fontPreload.crossOrigin = 'anonymous';
+        fontPreload.href = 'fonts/golos-text-' + name + '-normal.woff2';
+        document.head.appendChild(fontPreload);
+      });
     }
   </script>
-  <script src="js/data.js?v=3" defer></script>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -164,11 +167,11 @@
 </main>
 
 <!-- Панель сравнения появляется, когда отмечена хотя бы одна услуга -->
-<div class="compare-bar" id="compare-bar" hidden>
+<aside class="compare-bar" id="compare-bar" aria-label="Панель сравнения" hidden>
   <p class="compare-bar__count" id="compare-count"></p>
   <button class="button button--primary button--small" id="compare-open" type="button">Сравнить</button>
   <button class="button button--small" id="compare-clear" type="button">Очистить</button>
-</div>
+</aside>
 
 <dialog class="dialog dialog--wide" id="compare-dialog" aria-labelledby="compare-title">
   <div class="dialog__inner">

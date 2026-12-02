@@ -149,7 +149,7 @@ function serviceCardHtml(service, compareIds) {
   return `
     <article class="service-card">
       ${badge}
-      <img class="service-card__icon" src="images/services/${service.icon}.svg" alt="" width="48" height="48">
+      <img class="service-card__icon" src="images/services/${service.icon}.svg" alt="" width="48" height="48" loading="lazy">
       <h3 class="service-card__title">
         <a class="service-card__link" href="product.html?id=${service.id}">${escapeHtml(service.title)}</a>
       </h3>
@@ -427,7 +427,7 @@ function initCatalog() {
           ${row('Рейтинг', (item) => `${formatNumber(item.rating, 1)} из 5`)}
           ${row('Отзывы', (item) => item.reviews)}
           ${row('Тип записи', (item) => item.media.map((media) => MEDIA_LABELS[media]).join(', '))}
-          ${row('', (item) => `<a class="button button--primary button--small" href="order.html?service=${item.id}">Заказать</a>`)}
+          ${row('Заказ', (item) => `<a class="button button--primary button--small" href="order.html?service=${item.id}">Заказать<span class="visually-hidden">: ${escapeHtml(item.title)}</span></a>`)}
         </tbody>
       </table>`;
     compareDialog.showModal();
@@ -1141,6 +1141,23 @@ function initReviews() {
   render();
 }
 
+/* ---------- Карта на странице контактов ---------- */
+
+/* iframe Яндекс Карты создаётся только после нажатия на кнопку */
+function initMap() {
+  const placeholder = $('#map');
+  const button = $('#map-show');
+  if (!placeholder || !button) return;
+
+  button.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = placeholder.dataset.mapSrc;
+    frame.title = 'Яндекс Карта: Москва, Новослободская ул., 23';
+    frame.allowFullscreen = true;
+    placeholder.replaceWith(frame);
+  });
+}
+
 /* ---------- Примеры работ ---------- */
 
 function initExamples() {
@@ -1188,4 +1205,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initFeedbackForm();
   initReviews();
   initExamples();
+  initMap();
 });

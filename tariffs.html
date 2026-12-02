@@ -7,11 +7,12 @@
   <meta name="description" content="Сравнение тарифов Базовый, Стандарт и Бизнес по цене, срокам и возможностям. Калькулятор стоимости расшифровки по длительности записи и срочности.">
   <meta name="theme-color" content="#0a1a34">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/responsive.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
   <script>
     /* Отметка «JavaScript включён» — до отрисовки, чтобы меню и фильтры не мигали.
-       Предзагрузка шрифта только по http(s): при открытии файла с диска (file://)
+       Предзагрузка шрифтов: браузер качает их сразу, вместе с CSS, а не после него.
+       Только по http(s): при открытии файла с диска (file://)
        браузер блокирует такой запрос и пишет ошибку в консоль. */
     document.documentElement.classList.add('js');
     /* Тёмная тема, если её выбрали раньше */
@@ -19,17 +20,19 @@
       if (localStorage.getItem('stenograf-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch (e) {}
     if (location.protocol !== 'file:') {
-      var fontPreload = document.createElement('link');
-      fontPreload.rel = 'preload';
-      fontPreload.as = 'font';
-      fontPreload.type = 'font/woff2';
-      fontPreload.crossOrigin = 'anonymous';
-      fontPreload.href = 'fonts/golos-text-cyrillic-400-normal.woff2';
-      document.head.appendChild(fontPreload);
+      ['cyrillic-400', 'cyrillic-600', 'cyrillic-700', 'latin-400', 'latin-600', 'latin-700'].forEach(function (name) {
+        var fontPreload = document.createElement('link');
+        fontPreload.rel = 'preload';
+        fontPreload.as = 'font';
+        fontPreload.type = 'font/woff2';
+        fontPreload.crossOrigin = 'anonymous';
+        fontPreload.href = 'fonts/golos-text-' + name + '-normal.woff2';
+        document.head.appendChild(fontPreload);
+      });
     }
   </script>
-  <script src="js/data.js?v=3" defer></script>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -78,7 +81,7 @@
 
   <section class="section" aria-labelledby="plans-title">
     <div class="container">
-      <h2 class="visually-hidden" id="plans-title">Тарифы</h2>
+      <h2 class="visually-hidden" id="plans-title">Список тарифов</h2>
       <ul class="grid grid--3">
         <li>
           <article class="tariff">
