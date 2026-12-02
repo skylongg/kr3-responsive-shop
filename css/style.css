@@ -572,6 +572,8 @@ button {
 
 .hero__grid {
   display: grid;
+  /* minmax(0, 1fr) — колонка не шире экрана даже на 320px */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: center;
 }
@@ -798,8 +800,9 @@ button {
   font-weight: 600;
 }
 
+/* На телефоне отступ меньше, с 480px — 24px (responsive.css) */
 .card {
-  padding: var(--space-5);
+  padding: var(--space-4);
   background: var(--c-surface);
   border: 1px solid var(--c-border);
   border-radius: var(--radius-m);
@@ -2513,6 +2516,12 @@ address {
 
 .schedule {
   margin-top: var(--space-5);
+}
+
+/* Узкие ячейки, чтобы график помещался на экране 320px */
+.schedule th,
+.schedule td {
+  padding: var(--space-3) var(--space-2);
 }
 
 .map {
