@@ -1141,6 +1141,23 @@ function initReviews() {
   render();
 }
 
+/* ---------- Карта на странице контактов ---------- */
+
+/* iframe Яндекс Карты создаётся только после нажатия на кнопку */
+function initMap() {
+  const placeholder = $('#map');
+  const button = $('#map-show');
+  if (!placeholder || !button) return;
+
+  button.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = placeholder.dataset.mapSrc;
+    frame.title = 'Яндекс Карта: Москва, Новослободская ул., 23';
+    frame.allowFullscreen = true;
+    placeholder.replaceWith(frame);
+  });
+}
+
 /* ---------- Примеры работ ---------- */
 
 function initExamples() {
@@ -1188,4 +1205,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initFeedbackForm();
   initReviews();
   initExamples();
+  initMap();
 });

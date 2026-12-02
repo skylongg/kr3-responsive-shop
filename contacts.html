@@ -7,8 +7,8 @@
   <meta name="description" content="Адрес, телефон, почта и график работы сервиса расшифровки «Стенограф». Форма обратной связи и ответы на частые вопросы.">
   <meta name="theme-color" content="#0a1a34">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <link rel="stylesheet" href="css/responsive.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/responsive.css?v=5">
   <script>
     /* Отметка «JavaScript включён» — до отрисовки, чтобы меню и фильтры не мигали.
        Предзагрузка шрифтов: браузер качает их сразу, вместе с CSS, а не после него.
@@ -31,8 +31,8 @@
       });
     }
   </script>
-  <script src="js/data.js?v=4" defer></script>
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -191,9 +191,13 @@
     <!-- Карта на всю ширину под контактами и формой -->
     <div class="container">
       <figure class="map">
-        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.598501%2C55.781510&amp;z=16&amp;pt=37.598501%2C55.781510%2Cpm2rdm"
-                loading="lazy" allowfullscreen
-                title="Яндекс Карта: Москва, Новослободская ул., 23"></iframe>
+        <!-- Карта загружается по кнопке: без лишних запросов и cookie Яндекса при открытии страницы -->
+        <div class="map__placeholder" id="map"
+             data-map-src="https://yandex.ru/map-widget/v1/?ll=37.598501%2C55.781510&amp;z=16&amp;pt=37.598501%2C55.781510%2Cpm2rdm">
+          <p class="map__address">Москва, Новослободская ул., 23</p>
+          <button class="button button--primary" type="button" id="map-show">Показать карту</button>
+          <a href="https://yandex.ru/maps/?ll=37.598501%2C55.781510&amp;z=16&amp;pt=37.598501%2C55.781510%2Cpm2rdm">Открыть в Яндекс Картах</a>
+        </div>
         <figcaption>5 минут пешком от метро «Менделеевская», офис 410 на 4 этаже. Вход со двора, на ресепшене назовите «Стенограф».</figcaption>
       </figure>
     </div>

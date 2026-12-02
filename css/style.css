@@ -2518,6 +2518,26 @@ address {
   border-radius: var(--radius-m);
 }
 
+/* Заглушка вместо карты до нажатия «Показать карту» */
+.map__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: 400px;
+  padding: var(--space-5);
+  text-align: center;
+  background: var(--c-surface-alt);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-m);
+}
+
+.map__address {
+  margin: 0;
+  font-weight: 600;
+}
+
 .map figcaption {
   margin-top: var(--space-2);
   font-size: 0.875rem;
